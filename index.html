@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator</title>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/babel-standalone@7.22.9/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+  <div id="root"></div>
+  <script type="text/babel">
+    function PasswordGenerator() {
+      const [length, setLength] = React.useState(12);
+      const [includeUppercase, setIncludeUppercase] = React.useState(true);
+      const [includeNumbers, setIncludeNumbers] = React.useState(true);
+      const [includeSymbols, setIncludeSymbols] = React.useState(true);
+      const [password, setPassword] = React.useState('');
+
+      const generatePassword = () => {
+        const lowercase = 'abcdefghijklmnopqrstuvwxyz';
+        const uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const numbers = '0123456789';
+        const symbols = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+        let chars = lowercase;
+        if (includeUppercase) chars += uppercase;
+        if (includeNumbers) chars += numbers;
+        if (includeSymbols) chars += symbols;
+
+        let generated = '';
+        for (let i = 0; i < length; i++) {
+          const randomIndex = Math.floor(Math.random() * chars.length);
+          generated += chars[randomIndex];
+        }
+        setPassword(generated);
+      };
+
+      return (
+        <div className="w-full max-w-md p-6 bg-white rounded-lg shadow-lg">
+          <h1 className="text-2xl font-bold mb-4 text-center">Password Generator</h1>
+          <div className="mb-4">
+            <label className="block mb-2">Password Length: {length}</label>
+            <input
+              type="range"
+              min="6"
+              max="30"
+              value={length}
+              onChange={(e) => setLength(e.target.value)}
+              className="w-full"
+            />
+          </div>
+          <div className="mb-4">
+            <label className="flex items-center">
+              <input
+                type="checkbox"
+                checked={includeUppercase}
+                onChange={() => setIncludeUppercase(!includeUppercase)}
+                className="mr-2"
+              />
+              Include Uppercase
+            </label>
+            <label className="flex items-center">
+              <input
+                type="checkbox"
+                checked={includeNumbers}
+                onChange={() => setIncludeNumbers(!includeNumbers)}
+                className="mr-2"
+              />
+              Include Numbers
+            </label>
+            <label className="flex items-center">
+              <input
+                type="checkbox"
+                checked={includeSymbols}
+                onChange={() => setIncludeSymbols(!includeSymbols)}
+                className="mr-2"
+              />
+              Include Symbols
+            </label>
+          </div>
+          <button
+            onClick={generatePassword}
+            className="w-full p-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
+          >
+            Generate Password
+          </button>
+          {password && (
+            <div className="mt-4 p-2 bg-gray-200 rounded-lg text-center">
+              <p className="font-mono">{password}</p>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    ReactDOM.render(<PasswordGenerator />, document.getElementById('root'));
+  </script>
+</body>
+</html>
